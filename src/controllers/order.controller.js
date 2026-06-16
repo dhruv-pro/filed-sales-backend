@@ -71,6 +71,10 @@ exports.createOrder = async (req, res) => {
     });
 
     visitExists.orderCreated = true;
+    visitExists.visitStatus = "completed";
+    visitExists.visitOutcome = "order-created";
+    visitExists.checkOutTime = new Date();
+
     await visitExists.save();
 
     res.status(201).json({
@@ -130,6 +134,31 @@ exports.updateOrderStatus = async (req, res) => {
       success: true,
       message: "Order status updated",
       data: order,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+exports.deleteOrder = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const order = await Order.findByIdAndDelete(id);
+
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        message: "Order not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Order deleted successfully",
     });
   } catch (error) {
     res.status(500).json({

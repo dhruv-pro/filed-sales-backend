@@ -11,6 +11,7 @@ const {
   createOrder,
   getOrders,
   updateOrderStatus,
+  deleteOrder,
 } = require("../controllers/order.controller");
 
 router.post("/", authenticate, createOrderValidation, validate, createOrder);
@@ -18,5 +19,7 @@ router.post("/", authenticate, createOrderValidation, validate, createOrder);
 router.get("/", authenticate, getOrders);
 
 router.put("/:id/status", authenticate, updateOrderStatus);
+
+router.delete("/:id", authenticate, deleteOrder);
 
 module.exports = router;
